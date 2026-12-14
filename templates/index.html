@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MelodyAI | AI Music Studio</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>
+</head>
+
+<body>
+
+    <!-- Floating Music Notes -->
+    <div class="music-particles">
+        <span>♪</span>
+        <span>♫</span>
+        <span>♬</span>
+        <span>♪</span>
+        <span>♫</span>
+        <span>♩</span>
+        <span>♬</span>
+        <span>♪</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">♫</span>
+            <span>MelodyAI</span>
+        </div>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            AI MUSIC STUDIO
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+
+        <div class="hero-badge">
+            ✦ AI POWERED MUSIC GENERATOR
+        </div>
+
+        <h1>
+            Feel the rhythm.<br>
+            <span>Create your sound.</span>
+        </h1>
+
+        <p>
+            Turn your emotions into melodies.
+            Create unique music with the power of AI.
+        </p>
+
+        <!-- Animated Waveform -->
+        <div class="waveform">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
+
+    </header>
+
+    <!-- Generator Section -->
+    <main>
+
+        <section class="generator">
+
+            <div class="section-heading">
+                <span class="section-tag">YOUR CREATIVE SPACE</span>
+                <h2>Create Your Melody</h2>
+                <p>Choose your mood, genre and instrument.</p>
+            </div>
+
+            <!-- Mood Selection -->
+            <div class="form-section">
+
+                <label class="form-label">Choose Your Mood</label>
+
+                <div class="mood-grid">
+
+                    <button class="mood-card active" data-mood="Happy">
+                        <span class="mood-icon">☀️</span>
+                        <span>Happy</span>
+                    </button>
+
+                    <button class="mood-card" data-mood="Sad">
+                        <span class="mood-icon">🌧️</span>
+                        <span>Sad</span>
+                    </button>
+
+                    <button class="mood-card" data-mood="Calm">
+                        <span class="mood-icon">🌿</span>
+                        <span>Calm</span>
+                    </button>
+
+                    <button class="mood-card" data-mood="Energetic">
+                        <span class="mood-icon">⚡</span>
+                        <span>Energetic</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Genre and Instrument -->
+            <div class="settings-grid">
+
+                <div class="setting-group">
+                    <label for="genre">Music Genre</label>
+
+                    <select id="genre">
+                        <option value="Pop">Pop</option>
+                        <option value="Classical">Classical</option>
+                        <option value="Jazz">Jazz</option>
+                        <option value="Ambient">Ambient</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="instrument">Instrument</label>
+
+                    <select id="instrument">
+                        <option value="Piano">Piano</option>
+                        <option value="Guitar">Guitar</option>
+                        <option value="Violin">Violin</option>
+                        <option value="Synth">Synth</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- BPM Control -->
+            <div class="setting-group bpm-control">
+
+                <label for="bpm">
+                    Music Tempo
+                    <span id="bpmValue">110 BPM</span>
+                </label>
+
+                <input
+                    type="range"
+                    id="bpm"
+                    min="60"
+                    max="180"
+                    value="110"
+                    step="5"
+                >
+
+                <div class="bpm-labels">
+                    <span>Slow</span>
+                    <span>Fast</span>
+                </div>
+
+            </div>
+
+            <!-- Generate Button -->
+            <button id="generateButton" class="generate-button">
+                <span>✦</span>
+                Generate My Melody
+                <span>→</span>
+            </button>
+
+        </section>
+
+        <!-- Music Player -->
+        <section class="player" id="player">
+
+            <div class="player-header">
+                <span class="section-tag">YOUR CREATION</span>
+                <h2 id="trackName">Your New Melody</h2>
+            </div>
+
+            <!-- Vinyl Record -->
+            <div class="vinyl-record" id="vinylRecord"></div>
+
+            <!-- Equalizer -->
+            <div class="equalizer" id="equalizer">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+
+            <!-- Player Waveform -->
+            <div class="playerWave" id="playerWave"></div>
+
+            <p id="playerStatus">Your melody is ready!</p>
+
+            <!-- Player Controls -->
+            <div class="player-controls">
+
+                <button id="playButton" class="play-button" disabled>
+                    ▶
+                </button>
+
+                <button id="downloadButton" class="download-button" disabled>
+                    ↓ Download MIDI
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">♫ MelodyAI</div>
+
+        <p>Feel the Rhythm. Create the Sound.</p>
+
+        <span>Made with ♪ and AI</span>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
